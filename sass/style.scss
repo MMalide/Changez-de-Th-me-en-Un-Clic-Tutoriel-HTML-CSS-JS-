@@ -1,0 +1,57 @@
+$theme: dark;
+
+body {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+
+    &.theme-dark {
+        background: #333;
+        color: #fff;
+    }
+
+    &.theme-light {
+        // background: #fff;
+        color: #333;
+        background-color: red;
+        /* For browsers that do not support gradients */
+        background-image: linear-gradient(green, yellow, white, red, blue);
+        background-repeat: no-repeat;
+        background-size: cover;
+        //   opacity: 0.2;
+
+    }
+
+    transition: background-color 0.3s,
+    color 0.3s;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+#theme-toggle {
+    margin-top: 20px;
+}
+
+@if $theme ==dark {
+    body {
+        background-color: #333;
+        color: #fff;
+    }
+}
+
+@else {
+    body {
+        background-color: #fff;
+        color: #333;
+    }
+}
